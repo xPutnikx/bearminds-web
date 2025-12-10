@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Custom BearMinds theme colors */
+@theme {
+  --color-primary: #1a1a2e;
+  --color-primary-light: #25253d;
+  --color-accent: #e94560;
+  --color-accent-hover: #ff6b6b;
+  --color-secondary: #0f3460;
+  --color-background: #0f0f1a;
+  --color-surface: #16213e;
+  --color-surface-light: #1f2b4d;
+  --color-text: #eaeaea;
+  --color-text-muted: #a0a0a0;
+  --color-border: #2a2a4a;
+
+  /* Platform colors */
+  --color-android: #3ddc84;
+  --color-ios: #007aff;
+  --color-web: #f7df1e;
+  --color-desktop: #9b59b6;
+
+  /* Domain colors */
+  --color-hardware: #e67e22;
+  --color-enterprise: #3498db;
+  --color-security: #2ecc71;
+  --color-health: #e74c3c;
+  --color-media: #9b59b6;
+  --color-saas: #1abc9c;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(22, 33, 62, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+}
